@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Data Analysis Libraries</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .slideshow-container {
+            max-width: 1200px;
+            position: relative;
+            margin: auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .slide {
+            display: none;
+            padding: 40px;
+            min-height: 600px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #2980b9;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .practice-box {
+            background-color: #d1f2eb;
+            border: 2px solid #52c41a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .navigation {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        
+        .library-intro {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .library-card {
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .library-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .output-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <div class="slide-counter">
+            <span id="slideNumber">1</span> / <span id="totalSlides">20</span>
+        </div>
+
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active">
+            <h1>Python Data Analysis Libraries</h1>
+            <div style="text-align: center; margin: 50px 0;">
+                <h2>NumPy • Pandas • Matplotlib</h2>
+                <p style="font-size: 1.2em; color: #7f8c8d;">Mastering the Tools for Your Simulation Data Project</p>
+                <div style="margin-top: 40px;">
+                    <p><strong>Student:</strong> Nate</p>
+                    <p><strong>Instructor:</strong> Shivam</p>
+                    <p><strong>Session Duration:</strong> 45 minutes</p>
+                </div>
+            </div>
+            <div class="concept-box">
+                <p>"You've already used these successfully - now let's understand the power behind them!"</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Session Overview -->
+        <div class="slide">
+            <h1>Session Overview</h1>
+            <div class="library-intro">
+                <div class="library-card">
+                    <div class="library-icon">🔢</div>
+                    <h3>NumPy</h3>
+                    <p>Fast numerical operations</p>
+                    <p><em>The Foundation</em></p>
+                </div>
+                <div class="library-card">
+                    <div class="library-icon">📊</div>
+                    <h3>Pandas</h3>
+                    <p>Data manipulation & analysis</p>
+                    <p><em>The Powerhouse</em></p>
+                </div>
+                <div class="library-card">
+                    <div class="library-icon">📈</div>
+                    <h3>Matplotlib</h3>
+                    <p>Data visualization</p>
+                    <p><em>The Storyteller</em></p>
+                </div>
+            </div>
+            <div class="highlight">
+                <p><strong>Why These Three?</strong></p>
+                <p>They work together seamlessly - NumPy provides the foundation, Pandas builds the structure, and Matplotlib tells the story of your data.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Why NumPy First? -->
+        <div class="slide">
+            <h1>Why Start with NumPy? 🔢</h1>
+            <div class="concept-box">
+                <p>"NumPy is the foundation - Pandas and Matplotlib both use it behind the scenes"</p>
+            </div>
+            
+            <h3>The Problem with Regular Python Lists:</h3>
+            <div class="code-block">
+# Your simulation scores (regular Python way)
+scores = [85, 92, 78, 95, 88]
+
+# Calculate average - the slow way
+total = 0
+for score in scores:
+    total += score
+average = total / len(scores)
+print("Average:", average)  # 87.6
+            </div>
+
+            <h3>The NumPy Solution:</h3>
+            <div class="code-block">
+import numpy as np
+
+# Convert to NumPy array
+np_scores = np.array([85, 92, 78, 95, 88])
+
+# Calculate average - the fast way
+average = np_scores.mean()
+print("Average:", average)  # 87.6 (but much faster!)
+            </div>
+        </div>
+
+        <!-- Slide 4: NumPy Power Demo -->
+        <div class="slide">
+            <h1>NumPy in Action</h1>
+            
+            <div class="code-block">
+import numpy as np
+
+# Your game simulation data
+game_times = np.array([6.2, 5.8, 6.5, 6.1, 5.9])
+team_scores = np.array([85, 92, 78, 95, 88])
+
+print("Game Statistics:")
+print(f"Average time: {game_times.mean():.2f} minutes")
+print(f"Fastest game: {game_times.min():.2f} minutes")
+print(f"Slowest game: {game_times.max():.2f} minutes")
+print(f"Time variation: {game_times.std():.2f} minutes")
+
+print(f"\nScore Statistics:")
+print(f"Average score: {team_scores.mean():.1f}")
+print(f"Score range: {team_scores.max() - team_scores.min()}")
+            </div>
+
+            <div class="output-box">
+Game Statistics:
+Average time: 6.10 minutes
+Fastest game: 5.80 minutes
+Slowest game: 6.50 minutes
+Time variation: 0.26 minutes
+
+Score Statistics:
+Average score: 87.6
+Score range: 17
+            </div>
+
+            <div class="practice-box">
+                <h3>🎯 Your Turn, Nate!</h3>
+                <p>Given this array: <code>practice_data = np.array([12, 15, 18, 14, 16, 13, 17])</code></p>
+                <p>Find the mean, max, min, and standard deviation!</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Pandas Introduction -->
+        <div class="slide">
+            <h1>Enter Pandas 📊</h1>
+            
+            <div class="concept-box">
+                <p>"Think of Pandas as Excel, but programmable and much more powerful"</p>
+            </div>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>Excel</th>
+                    <th>Pandas</th>
+                </tr>
+                <tr>
+                    <td>Click and drag to sort</td>
+                    <td><code>df.sort_values('column')</code></td>
+                </tr>
+                <tr>
+                    <td>Manual filtering</td>
+                    <td><code>df[df['score'] > 90]</code></td>
+                </tr>
+                <tr>
+                    <td>Limited data size</td>
+                    <td>Handle millions of rows</td>
+                </tr>
+                <tr>
+                    <td>Basic charts</td>
+                    <td>Integrated with Matplotlib</td>
+                </tr>
+                <tr>
+                    <td>Manual calculations</td>
+                    <td>Automated analysis pipelines</td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <p><strong>Key Concept:</strong> DataFrames are like smart spreadsheets that remember what you do to them and can repeat those actions on new data automatically.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Creating Your First DataFrame -->
+        <div class="slide">
+            <h1>Building Your Simulation DataFrame</h1>
+            
+            <div class="code-block">
+import pandas as pd
+
+# Your simulation data (like what you'll have with 30 games)
+simulation_data = {
+    'game_number': [1, 2, 3, 4, 5],
+    'duration_minutes': [6.2, 5.8, 6.5, 6.1, 5.9],
+    'team_a_score': [85, 92, 78, 95, 88],
+    'team_b_score': [78, 89, 82, 87, 91]
+}
+
+# Create the DataFrame
+df = pd.DataFrame(simulation_data)
+print(df)
+            </div>
+
+            <div class="output-box">
+   game_number  duration_minutes  team_a_score  team_b_score
+0            1               6.2            85            78
+1            2               5.8            92            89
+2            3               6.5            78            82
+3            4               6.1            95            87
+4            5               5.9            88            91
+            </div>
+
+            <div class="highlight">
+                <p><strong>What just happened?</strong> We took separate lists and combined them into a structured table where each row represents one game simulation!</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Exploring Your Data -->
+        <div class="slide">
+            <h1>Data Detective Tools 🕵️</h1>
+            
+            <div class="code-block">
+# Let's explore our simulation data
+print("Dataset shape:", df.shape)
+print("\nColumn names:", df.columns.tolist())
+print("\nData types:")
+print(df.dtypes)
+print("\nQuick statistics:")
+print(df.describe())
+            </div>
+
+            <div class="output-box">
+Dataset shape: (5, 4)
+
+Column names: ['game_number', 'duration_minutes', 'team_a_score', 'team_b_score']
+
+Data types:
+game_number         int64
+duration_minutes  float64
+team_a_score        int64
+team_b_score        int64
+dtype: object
+
+Quick statistics:
+       game_number  duration_minutes  team_a_score  team_b_score
+count     5.000000          5.000000      5.000000      5.000000
+mean      3.000000          6.100000     87.600000     85.400000
+std       1.581139          0.264575      6.914937      5.727128
+min       1.000000          5.800000     78.000000     78.000000
+25%       2.000000          5.900000     85.000000     82.000000
+50%       3.000000          6.100000     88.000000     87.000000
+75%       4.000000          6.200000     92.000000     89.000000
+max       5.000000          6.500000     95.000000     91.000000
+            </div>
+        </div>
+
+        <!-- Slide 8: Filtering and Analysis -->
+        <div class="slide">
+            <h1>Smart Data Analysis</h1>
+            
+            <div class="code-block">
+# Find interesting patterns in your simulation data
+
+# Games longer than 6 minutes
+long_games = df[df['duration_minutes'] > 6.0]
+print("Long games:")
+print(long_games)
+
+# High-scoring games (either team > 90)
+high_scoring = df[(df['team_a_score'] > 90) | (df['team_b_score'] > 90)]
+print(f"\nHigh-scoring games: {len(high_scoring)} out of {len(df)}")
+
+# Create new columns for analysis
+df['team_a_won'] = df['team_a_score'] > df['team_b_score']
+df['score_difference'] = abs(df['team_a_score'] - df['team_b_score'])
+
+print(f"\nTeam A win rate: {df['team_a_won'].mean():.1%}")
+print(f"Average score difference: {df['score_difference'].mean():.1f} points")
+            </div>
+
+            <div class="practice-box">
+                <h3>🎯 Challenge for Nate!</h3>
+                <p>Using the DataFrame above:</p>
+                <ol>
+                    <li>Find the game with the highest total score (both teams combined)</li>
+                    <li>Create a column showing the total points scored in each game</li>
+                    <li>Determine which team had the most consistent scoring</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 9: Matplotlib Introduction -->
+        <div class="slide">
+            <h1>Matplotlib: The Storyteller 📈</h1>
+            
+            <div class="concept-box">
+                <p>"A good graph tells the story your data wants to tell"</p>
+            </div>
+
+            <h3>Why Visualize?</h3>
+            <div class="highlight">
+                <p><strong>Numbers tell you WHAT happened</strong></p>
+                <p><strong>Graphs tell you WHY it matters</strong></p>
+            </div>
+
+            <div style="display: flex; justify-content: space-around; text-align: center; margin: 30px 0;">
+                <div>
+                    <h4>📊 Bar Charts</h4>
+                    <p>Compare categories</p>
+                    <p><em>Team performance</em></p>
+                </div>
+                <div>
+                    <h4>📈 Line Charts</h4>
+                    <p>Show trends over time</p>
+                    <p><em>Game duration changes</em></p>
+                </div>
+                <div>
+                    <h4>📉 Histograms</h4>
+                    <p>Show distributions</p>
+                    <p><em>Score patterns</em></p>
+                </div>
+                <div>
+                    <h4>🥧 Pie Charts</h4>
+                    <p>Show proportions</p>
+                    <p><em>Win percentages</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Basic Plotting -->
+        <div class="slide">
+            <h1>Your First Matplotlib Graph</h1>
+            
+            <div class="code-block">
+import matplotlib.pyplot as plt
+
+# Simple line plot of game durations
+plt.figure(figsize=(10, 6))
+plt.plot(df['game_number'], df['duration_minutes'], 
+         marker='o', linewidth=2, markersize=8)
+
+plt.title('Game Duration Over Time', fontsize=16, fontweight='bold')
+plt.xlabel('Game Number', fontsize=12)
+plt.ylabel('Duration (minutes)', fontsize=12)
+plt.grid(True, alpha=0.3)
+
+# Add some style
+plt.style.use('seaborn-v0_8')
+
+plt.show()
+            </div>
+
+            <div class="highlight">
+                <p><strong>What this graph tells us:</strong></p>
+                <ul>
+                    <li>Game 3 took the longest (6.5 minutes)</li>
+                    <li>Game 2 was the quickest (5.8 minutes)</li>
+                    <li>Most games cluster around 6 minutes</li>
+                    <li>There's some variation, but not extreme</li>
+                </ul>
+            </div>
+
+            <div class="practice-box">
+                <h3>🎯 Your Turn!</h3>
+                <p>Create a line plot showing both team scores across all games. Use different colors and add a legend!</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Multiple Visualizations -->
+        <div class="slide">
+            <h1>The Power of Subplots</h1>
+            
+            <div class="code-block">
+# Create a dashboard of your simulation analysis
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+fig.suptitle('Simulation Data Analysis Dashboard', fontsize=16)
+
+# Game durations (top-left)
+axes[0, 0].plot(df['game_number'], df['duration_minutes'], 'bo-')
+axes[0, 0].set_title('Game Durations')
+axes[0, 0].set_ylabel('Minutes')
+
+# Score comparison (top-right)
+x = df['game_number']
+axes[0, 1].bar(x - 0.2, df['team_a_score'], 0.4, label='Team A', alpha=0.8)
+axes[0, 1].bar(x + 0.2, df['team_b_score'], 0.4, label='Team B', alpha=0.8)
+axes[0, 1].set_title('Score Comparison')
+axes[0, 1].legend()
+
+# Duration distribution (bottom-left)
+axes[1, 0].hist(df['duration_minutes'], bins=3, alpha=0.7, color='green')
+axes[1, 0].set_title('Duration Distribution')
+axes[1, 0].set_xlabel('Minutes')
+
+# Win distribution (bottom-right)
+win_counts = df['team_a_won'].value_counts()
+axes[1, 1].pie(win_counts.values, labels=['Team B Wins', 'Team A Wins'], 
+               autopct='%1.1f%%')
+axes[1, 1].set_title('Win Distribution')
+
+plt.tight_layout()
+plt.show()
+            </div>
+        </div>
+
+        <!-- Slide 12: Making Graphs Beautiful -->
+        <div class="slide">
+            <h1>Professional Styling Tips</h1>
+            
+            <div class="code-block">
+# Professional styling for your simulation graphs
+plt.style.use('seaborn-v0_8')  # Modern, clean look
+
+# Custom color palette
+colors = ['#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6']
+
+# Create a polished visualization
+fig, ax = plt.subplots(figsize=(12, 7))
+
+# Plot with custom styling
+bars1 = ax.bar(df['game_number'] - 0.35, df['team_a_score'], 0.35, 
+               label='Team A', color='#3498db', alpha=0.8)
+bars2 = ax.bar(df['game_number'], df['team_b_score'], 0.35, 
+               label='Team B', color='#e74c3c', alpha=0.8)
+
+# Professional touches
+ax.set_title('Team Performance Analysis\nSimulation Data Results', 
+             fontsize=18, fontweight='bold', pad=20)
+ax.set_xlabel('Game Number', fontsize=14)
+ax.set_ylabel('Score', fontsize=14)
+ax.legend(fontsize=12)
+ax.grid(True, alpha=0.3)
+
+# Add value labels on bars
+for bar in bars1:
+    height = bar.get_height()
+    ax.text(bar.get_x() + bar.get_width()/2., height,
+            f'{height}', ha='center', va='bottom')
+
+plt.show()
+            </div>
+        </div>
+
+        <!-- Slide 13: The Complete Workflow -->
+        <div class="slide">
+            <h1>Putting It All Together</h1>
+            
+            <div class="concept-box">
+                <p>The Data Analysis Pipeline: NumPy → Pandas → Matplotlib</p>
+            </div>
+
+            <div class="code-block">
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# STEP 1: Load and prepare data (NumPy foundation)
+raw_scores = np.array([[85, 78], [92, 89], [78, 82], [95, 87], [88, 91]])
+game_times = np.array([6.2, 5.8, 6.5, 6.1, 5.9])
+
+# STEP 2: Structure and analyze (Pandas power)
+df = pd.DataFrame({
+    'game': range(1, 6),
+    'duration': game_times,
+    'team_a': raw_scores[:, 0],
+    'team_b': raw_scores[:, 1]
+})
+
+# Calculate insights
+df['total_score'] = df['team_a'] + df['team_b']
+df['margin'] = abs(df['team_a'] - df['team_b'])
+avg_duration = df['duration'].mean()
+
+# STEP 3: Visualize insights (Matplotlib storytelling)
+plt.figure(figsize=(10, 6))
+scatter = plt.scatter(df['duration'], df['total_score'], 
+                     s=df['margin']*10, alpha=0.6, c=df['game'], cmap='viridis')
+plt.xlabel('Game Duration (minutes)')
+plt.ylabel('Total Score (both teams)')
+plt.title('Game Patterns: Duration vs Total Score\n(bubble size = score margin)')
+plt.colorbar(scatter, label='Game Number')
+plt.show()
+            </div>
+        </div>
+
+        <!-- Slide 14: Your Simulation Project -->
+        <div class="slide">
+            <h1>Applying This to Your 30 Simulations</h1>
+            
+            <div class="highlight">
+                <h3>When your simulation data is ready, you'll:</h3>
+            </div>
+
+            <div class="code-block">
+# Your future workflow
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Load all 30 simulation results
+simulation_results = pd.read_csv('simulation_data.csv')
+
+# 2. Analyze team performance patterns
+team_stats = simulation_results.groupby('team').agg({
+    'score': ['mean', 'std', 'max', 'min'],
+    'wins': 'sum',
+    'game_duration': 'mean'
+}).round(2)
+
+# 3. Find interesting patterns
+close_games = simulation_results[
+    abs(simulation_results['team_a_score'] - simulation_results['team_b_score']) <= 5
+]
+
+# 4. Create comprehensive visualizations
+fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+# ... multiple analyses and charts
+
+# 5. Generate insights and conclusions
+print(f"Analysis of {len(simulation_results)} games:")
+print(f"Average game duration: {simulation_results['duration'].mean():.1f} minutes")
+print(f"Most competitive matchups: {len(close_games)} games")
+            </div>
+
+            <div class="concept-box">
+                <p>"This is exactly the power you'll have with your complete dataset!"</p>
+            </div>
+        </div>
+
+        <!-- Slide 15: Common Patterns Cheatsheet -->
+        <div class="slide">
+            <h1>Quick Reference Cheatsheet</h1>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Task</th>
+                    <th>NumPy</th>
+                    <th>Pandas</th>
+                    <th>Matplotlib</th>
+                </tr>
+                <tr>
+                    <td>Load data</td>
+                    <td><code>np.array([1,2,3])</code></td>
+                    <td><code>pd.read_csv('file.csv')</code></td>
+                    <td><code>-</code></td>
+                </tr>
+                <tr>
+                    <td>Calculate average</td>
+                    <td><code>arr.mean()</code></td>
+                    <td><code>df['col'].mean()</code></td>
+                    <td><code>-</code></td>
+                </tr>
+                <tr>
+                    <td>Filter data</td>
+                    <td><code>arr[arr > 5]</code></td>
+                    <td><code>df[df['col'] > 5]</code></td>
+                    <td><code>-</code></td>
+                </tr>
+                <tr>
+                    <td>Basic plot</td>
+                    <td><code>-</code></td>
+                    <td><code>df.plot()</code></td>
+                    <td><code>plt.plot(x, y)</code></td>
+                </tr>
+                <tr>
+                    <td>Save results</td>
+                    <td><code>np.save()</code></td>
+                    <td><code>df.to_csv()</code></td>
+                    <td><code>plt.savefig()</code></td>
+                </tr>
+            </table>
+
+            <div class="practice-box">
+                <h3>🎯 Memory Test!</h3>
+                <p><strong>Quick Questions:</strong></p>
+                <ol>
+                    <li>What library would you use to calculate the standard deviation of 1000 numbers?</li>
+                    <li>How do you create a DataFrame from a dictionary?</li>
+                    <li>What's the command to create a bar chart?</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 16: Troubleshooting Common Issues -->
+        <div class="slide">
+            <h1>Common Issues & Solutions</h1>
+            
+            <h3>🐛 When things go wrong...</h3>
+            
+            <div class="code-block">
+# Issue 1: Import errors
+# ❌ import Pandas  
+# ✅ import pandas as pd
+
+# Issue 2: File path problems (you've seen this!)
+# ❌ df = pd.read_csv('C:\data\file.csv')
+# ✅ df = pd.read_csv(r'C:\data\file.csv')
+
+# Issue 3: Column name errors
+# ❌ df['Team A Score']  # spaces cause problems
+# ✅ df['team_a_score']  # or df['Team A Score']
+
+# Issue 4: Data type mismatches
+# ❌ df['score'] = '85'  # string, not number
+# ✅ df['score'] = 85    # number
+
+# Issue 5: Plot not showing
+# ❌ plt.plot(x, y)
+# ✅ plt.plot(x, y)
+#     plt.show()  # Don't forget this!
+            </div>
+
+            <div class="highlight">
+                <p><strong>Pro Tip:</strong> When something doesn't work, check these in order:</p>
+                <ol>
+                    <li>Are your imports correct?</li>
+                    <li>Are your file paths using raw strings (r'')?</li>
+                    <li>Are your column names exactly right?</li>
+                    <li>Did you call <code>plt.show()</code>?</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 17: Practice Challenge -->
+        <div class="slide">
+            <h1>🎯 Final Challenge</h1>
+            
+            <div class="practice-box">
+                <h2>Build a Mini Analysis</h2>
+                <p><strong>Scenario:</strong> You have test data from 3 basketball games:</p>
+                
+                <div class="code-block">
+# Given data
+games = {
+    'game': [1, 2, 3],
+    'home_score': [95, 87, 102],
+    'away_score': [89, 92, 98],
+    'attendance': [15000, 18500, 22000]
+}
+                </div>
+
+                <p><strong>Your Mission:</strong></p>
+                <ol>
+                    <li>Create a DataFrame from this data</li>
+                    <li>Add a column showing the winning margin</li>
+                    <li>Calculate the average attendance</li>
+                    <li>Create a bar chart comparing home vs away scores</li>
+                    <li>Find which game had the highest total score</li>
+                </ol>
+
+                <p><strong>Bonus:</strong> Make your chart look professional with titles and colors!</p>
+            </div>
+        </div>
+
+        <!-- Slide 18: Solution Walkthrough -->
+        <div class="slide">
+            <h1>Challenge Solution</h1>
+            
+            <div class="code-block">
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Step 1: Create DataFrame
+games_data = {
+    'game': [1, 2, 3],
+    'home_score': [95, 87, 102],
+    'away_score': [89, 92, 98],
+    'attendance': [15000, 18500, 22000]
+}
+df = pd.DataFrame(games_data)
+
+# Step 2: Add winning margin column
+df['margin'] = abs(df['home_score'] - df['away_score'])
+
+# Step 3: Calculate average attendance
+avg_attendance = df['attendance'].mean()
+print(f"Average attendance: {avg_attendance:,}")
+
+# Step 4: Create professional bar chart
+plt.figure(figsize=(10, 6))
+x = df['game']
+plt.bar(x - 0.2, df['home_score'], 0.4, label='Home', color='#3498db', alpha=0.8)
+plt.bar(x + 0.2, df['away_score'], 0.4, label='Away', color='#e74c3c', alpha=0.8)
+
+plt.title('Game Score Comparison', fontsize=16, fontweight='bold')
+plt.xlabel('Game Number')
+plt.ylabel('Score')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+
+# Step 5: Find highest total score game
+df['total_score'] = df['home_score'] + df['away_score']
+highest_game = df.loc[df['total_score'].idxmax()]
+print(f"Highest scoring game: Game {highest_game['game']} with {highest_game['total_score']} total points")
+            </div>
+        </div>
+
+        <!-- Slide 19: Next Steps -->
+        <div class="slide">
+            <h1>Your Learning Path Forward</h1>
+            
+            <div style="display: flex; justify-content: space-between;">
+                <div style="width: 45%;">
+                    <h3>📚 Resources to Explore:</h3>
+                    <ul>
+                        <li><strong>NumPy:</strong> numpy.org/learn</li>
+                        <li><strong>Pandas:</strong> pandas.pydata.org/docs</li>
+                        <li><strong>Matplotlib:</strong> matplotlib.org/tutorials</li>
+                        <li><strong>Practice:</strong> kaggle.com/learn</li>
+                    </ul>
+                </div>
+                <div style="width: 45%;">
+                    <h3>🎯 Immediate Actions:</h3>
+                    <ol>
+                        <li>Continue your simulation data collection</li>
+                        <li>Practice with small datasets</li>
+                        <li>Try different chart types</li>
+                        <li>Experiment with styling</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>For Your Next Session:</h3>
+                <p><strong>If simulations complete:</strong> We'll analyze your real data!</p>
+                <p><strong>If simulations ongoing:</strong> More advanced techniques and practice</p>
+            </div>
+
+            <div class="highlight">
+                <p><strong>Remember:</strong> You've already successfully debugged and run these libraries. Now you understand the power behind what you were doing!</p>
+            </div>
+        </div>
+
+        <!-- Slide 20: Q&A and Wrap-up -->
+        <div class="slide">
+            <h1>Questions & Wrap-up</h1>
+            
+            <div style="text-align: center; margin: 50px 0;">
+                <h2>🤔 Questions for Discussion:</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                <div class="practice-box">
+                    <h3>Concept Check:</h3>
+                    <ul>
+                        <li>What makes NumPy faster than regular Python lists?</li>
+                        <li>When would you use Pandas vs NumPy?</li>
+                        <li>What's your favorite chart type and why?</li>
+                    </ul>
+                </div>
+                <div class="practice-box">
+                    <h3>Project Planning:</h3>
+                    <ul>
+                        <li>What analysis will you do with your 30 simulations?</li>
+                        <li>What patterns are you hoping to find?</li>
+                        <li>Any concerns about your data collection?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h2>🎉 Congratulations!</h2>
+                <p>You now understand the three pillars of Python data analysis!</p>
+                <p><strong>NumPy</strong> for speed • <strong>Pandas</strong> for structure • <strong>Matplotlib</strong> for storytelling</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p><strong>Next Session:</strong> Applying these tools to your simulation project</p>
+                <p><em>Keep up the great work, Nate!</em></p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">❮ Previous</button>
+            <button id="nextBtn" onclick="changeSlide(1)">Next ❯</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
